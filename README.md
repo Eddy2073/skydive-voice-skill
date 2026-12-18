@@ -2,6 +2,7 @@
 
 这是一个 **Agent Skill + 独立菜单栏 App**：让 OpenAI Skydive 显示在浮层上的回复被 OCR 读出并语音播报。
 
+- **图文安装教程（先看这个）：[docs/SETUP.md](docs/SETUP.md)**
 - 给 AI 的说明书：[SKILL.md](SKILL.md)
 - 本机完整安装/验收报告：[INSTALL-REPORT.md](INSTALL-REPORT.md)
 - App 分享包：`release/SkydiveVoice-0.1.0.zip`（解压得到 `SkydiveVoice.app`）
@@ -14,7 +15,8 @@
 
 ## 快速开始
 
-让 Agent 读 `SKILL.md`，或自己执行：
+第一次安装请跟着 **[docs/SETUP.md](docs/SETUP.md)** 走——每一步有截图和文字说明，
+账号和侧边栏都已裁掉。也可以让 Agent 读 `SKILL.md`，或自己执行：
 
 ```sh
 bash scripts/install.sh
