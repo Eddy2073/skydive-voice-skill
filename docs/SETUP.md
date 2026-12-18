@@ -1,4 +1,6 @@
-# SkydiveVoice 安装教程
+# 给 Codex 装一张嘴：SkydiveVoice 安装教程
+
+想要《钢铁侠》里「贾维斯」那样的电脑助手？Skydive 已经能操作电脑、回答问题，但它只会把回复显示成屏幕上的文字，不能开口。SkydiveVoice 就是给它装的一张「嘴」：文字一出现，它就念出来。
 
 适用环境：**Apple Silicon Mac、macOS 26 或更新**，已安装并登录 Codex（Skydive）。
 

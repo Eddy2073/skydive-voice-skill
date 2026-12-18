@@ -1,5 +1,7 @@
 # SkydiveVoice Skill（分享包）
 
+> 想要《钢铁侠》里「贾维斯」那样的电脑助手？Skydive 已经能操作电脑，但它只会把回复显示成屏幕上的文字。SkydiveVoice 就是给它装的一张「嘴」：文字一出现，它就念出来。
+
 这是一个 **Agent Skill + 独立菜单栏 App**：让 OpenAI Skydive 显示在浮层上的回复被 OCR 读出并语音播报。
 
 - **图文安装教程（先看这个）：[docs/SETUP.md](docs/SETUP.md)**
