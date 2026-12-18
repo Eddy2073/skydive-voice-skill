@@ -11,7 +11,7 @@ SkydiveVoice 是一个**常驻菜单栏的独立 macOS App**：它截屏识别 O
 这个 skill 是**安装、配置、验收和排错手册**。真正负责持续监听的是
 `~/Applications/SkydiveVoice.app`，不是 skill 本身。
 
-人类用户的第一入口是 **`docs/SETUP.md` 图文安装教程**（5 张脱敏截图 + 每步文字）。
+人类用户的第一入口是 **`docs/SETUP.md` 图文安装教程**（10 张脱敏截图 + 1 张终端示意 + 每步文字）。
 `INSTALL-REPORT.md` 是本机实际安装、权限、密钥和验收结果的完整记录。
 
 **公开仓库不含账户截图和原始运行日志。** 这些只保存在本机；`docs/images/` 和报告里只有
@@ -39,7 +39,7 @@ SKILL.md
 INSTALL-REPORT.md                 # 本机完整安装与验收报告
 README.md
 docs/SETUP.md                     # 图文教程（人 + AI 同一版）
-docs/images/                      # 5 张已脱敏教程截图
+docs/images/                      # 10 张已脱敏截图 + 1 张终端示意
 scripts/install.sh                # 解压 release zip 到 ~/Applications 并打开
 scripts/doctor.sh                 # 检查安装、版本、进程、配置、Key 权限
 release/SkydiveVoice-0.1.0.zip    # 已签名 App（分享版，Info 隐私文案已修正）

@@ -1,155 +1,179 @@
-# SkydiveVoice 图文安装教程
+# SkydiveVoice 全流程安装教程（从零开始）
 
-给 macOS 上使用 OpenAI Skydive 的人：让 Skydive 显示在屏幕上的回复被朗读出来。
-这份教程同时给**人**和 **AI** 看——每张截图下面都有文字步骤和图片说明；不读图也能照做。
+这份教程写给：**以前只用过 DeepSeek 网页版、豆包 App，第一次接触 Codex 的人。**
 
-> 界面截图来自 macOS 27.0.1（Apple Silicon）的主屏幕，账号头像、侧边栏和登录信息已经裁掉。
-> 你的系统版本/语言不同，按钮文字可能略有差异。
+不需要会编程。你会用到：浏览器、Finder、系统设置，和在“终端”里粘贴两次命令。
+教程里每个关键界面都配了**截图 + 文字**；不读图，照着文字也能完成。
+（共 10 张真实截图 + 1 张明确标注的「终端示意」。）
 
-## 你会得到什么
-
-- 菜单栏多一个 **SkydiveVoice** 菜单项；
-- Skydive 的回复在浮层里出现后，约 0.3–1 秒开始朗读（语音合成还需一点时间）；
-- 可以选音色、语速、暂停/停止；可以接**豆包神经语音**，也可以完全用本机语音（离线）。
-
-两种用法：
-
-| 用法 | 需要什么 | 建议 |
-|---|---|---|
-| **本机音色**（婷婷 / Eddy） | 只需两个系统权限 | 第一次装好先这样试 |
-| **豆包 · 儒雅逸辰 / 儒雅青年** | 两个系统权限 + 火山引擎账号、自己的 API Key | 声音更像人，在线流式；有 2 万字免费额度 |
+> 文中的 **Codex** 指 OpenAI 桌面端里那个能操作电脑的助手（界面里有时写 **Skydive** 或 `Control computer`）。
+> 截图来自 macOS 27.0.1；你的系统版本、语言不同时，按钮文字可能略有差异。
+> 截图里的账号头像、侧边栏和登录信息都裁掉了。
 
 ---
 
-## 1. 开始之前
+## 先说清楚：这是什么，不是什么
 
-- Apple Silicon Mac（本包是 arm64），**macOS 26 或更新**；
-- 已安装并登录 **OpenAI Skydive**；
-- 两个权限要你亲手在系统设置里打开：**屏幕录制**、**辅助功能**（macOS 27 里叫「设备控制和数据访问」）；
-- 朗读依赖本机 Python：App 会自动找 DSH 的 Python 3.12 运行时
-  `~/.dsh/dsh-runtimes/*/dependencies/python/bin/python3`。
-  没用 DSH 的话，可设 `SKYDIVEVOICE_PYTHON=/path/to/python3`
-  （例如 `launchctl setenv SKYDIVEVOICE_PYTHON /opt/homebrew/bin/python3` 后重开 App）；
-- 豆包流式播需要 `/opt/homebrew/bin/ffplay`（ffmpeg）；没有它也能用，只是下载完整 mp3 才播。
-- 只想先离线试用：跳过第 6 步，在菜单里选「婷婷（本机）」或「Eddy（本机）」。
+SkydiveVoice 是**菜单栏里的一个小喇叭**。Codex 把回复显示在屏幕上时，它会把文字认出来并读给你听。
+
+- 不改 Codex，不替你点按钮；
+- 不用先学 API、编程、GitHub 账号；
+- **只想先听个响**：只用 Mac 自带的「婷婷」声音，完全不用注册任何网站；
+- **想要更像“贾维斯”的声音**（可选，第 8 步）：再接豆包的语音服务。豆包有免费额度。
+
+**总共 8 步：**
+
+1. 下载一个压缩包
+2. 解压它
+3. 在终端粘贴一条命令
+4. 开「屏幕录制」权限
+5. 开「辅助功能」权限
+6. 在 Codex 里说一句话，验收
+7. 选音色和语速
+8. （可选）配豆包音色，然后日常使用／卸载
 
 ---
 
-## 2. 安装 App
+## 1. 从 GitHub 下载
 
-在仓库目录里（能看到 `SKILL.md` 的那一层）执行：
+用 Chrome 打开：
+
+**https://github.com/Eddy2073/skydive-voice-skill**
+
+这个页面就是在 GitHub 上放本工具的地方，**公开的，不用登录也能下载**。
+
+页面右上方有一个绿色的 **Code** 按钮。用鼠标点它，会出现一个菜单，里面最后一项是 **Download ZIP**。
+
+![GitHub 仓库页面；橙框标出绿色 Code 按钮和菜单里的 Download ZIP](images/06_github_download_zip.png)
+
+- 截图说明：绿色按钮 `Code` 打开菜单 → 点击 `Download ZIP`。
+- 下载会保存到「下载 / Downloads」文件夹，名字是 `skydive-voice-skill-main.zip`。
+- Chrome 可能问“是否允许下载多个文件”；这个 ZIP 是正常文件，允许即可。
+
+---
+
+## 2. 解压压缩包
+
+1. 点屏幕底部**程序坞里的 Finder 笑脸图标**（蓝白的脸）。
+2. 左边栏点「下载 / Downloads」。
+3. 找到刚下载的 `skydive-voice-skill-main.zip`，**双击它**。
+
+解压出来一个文件夹，名字是 `skydive-voice-skill-main`。点进去，你会看到这些文件：
+
+![Finder 里的 Skill 文件夹；列出了 docs、release、scripts、source 等文件夹和 README/SKILL.md](images/07_finder_folder.png)
+
+- 截图说明：能看到 `docs`、`scripts`、`release`、`source` 这几个文件夹和 `SKILL.md`，就对了。
+- 如果 Mac 自动帮你建了一个名字一样的文件夹，里面还有一层同名文件夹——没关系，记住真正**能看到 `scripts` 文件夹的那一层**在哪里。
+- 如果双击是给别的压缩软件打开、不是解压成文件夹，可以右键 → 打开方式 → 系统自带的“归档实用工具”。
+
+---
+
+## 3. 打开终端，粘贴一条安装命令
+
+**终端**是 Mac 自带的一个黑色窗口，用来执行命令。不需要懂它，跟着做。
+
+1. 同时按键盘上的 **`Command ⌘` + `空格`**。屏幕中间会出现一个搜索框（聚焦搜索）。
+2. 输入 **终端**（如果系统是英文就输入 `Terminal`），按 **回车**。
+
+现在你看到一个窗口，里面可能有一两行英文和你名字的命令提示符。这就是终端。
+
+把下面两行**依次**粘贴进终端，每粘贴一行按一次回车：
 
 ```sh
+cd ~/Downloads/skydive-voice-skill-main
 bash scripts/install.sh
 ```
 
-它会：
+![终端操作示意：黑色终端窗口里的两行命令 cd 与 bash scripts/install.sh](images/11_terminal_illustration.png)
 
-1. 把 `release/SkydiveVoice-0.1.0.zip` 里的 `SkydiveVoice.app` 放进 `~/Applications/`；
-2. 清除 quarantine 标记；打开 App。
+（这是示意，不是截图；每台 Mac 的提示符名字不一样。）
 
-手工做法：解压 `release/SkydiveVoice-0.1.0.zip` → 把 `SkydiveVoice.app` 拖进“应用程序”；
-或在终端：
+> 如果你的文件夹不是这个位置：在终端里先输入 `cd `（**注意后面有一个空格**），
+> 然后把第 2 步那个能看到 `scripts` 的文件夹**从 Finder 拖进终端窗口**，松手，再按回车。
+> 然后输入第二行 `bash scripts/install.sh`，再按回车。
 
-```sh
-ditto -x -k release/SkydiveVoice-0.1.0.zip /tmp/sv-install
-mkdir -p ~/Applications
-cp -R /tmp/sv-install/SkydiveVoice.app ~/Applications/
-xattr -dr com.apple.quarantine ~/Applications/SkydiveVoice.app
-open ~/Applications/SkydiveVoice.app
-```
+你会看到几行文字，App 会自动打开。这个脚本做的事只有：把 `SkydiveVoice.app` 复制到你的
+「应用程序」文件夹，然后打开它。
 
-安装后菜单栏最上方右侧会出现一个 SkydiveVoice 菜单项。它可能是一个喇叭（或类似双箭头）样式，
-**点一下**会展开菜单。
-
-![主屏顶部菜单栏的截图；橙色框标出 SkydiveVoice 的菜单项，周围是 Wi-Fi、电池、日期等系统图标](images/01_menu_bar.png)
-
-> 截图说明：橙色框里的就是 SkydiveVoice 菜单项。菜单栏图标太多时，系统可能把部分图标排到附近；
-> 也可以从「系统设置 → 菜单栏」里检查。
+- 如果终端问“Terminal 想访问你的下载文件夹”之类 → 点「好 / 允许」。
+- 如果提示 `Operation not permitted` 或 `No such file or directory`：看本文最后的「排错」。
+- 装好后，终端窗口可以按 `Command ⌘` + `Q` 关掉。
 
 ---
 
-## 3. 授予「屏幕录制」权限
+## 4. 允许「屏幕录制」
 
-这是必需的：SkydiveVoice 要截屏识别 Skydive 的浮层文字。
+现在看屏幕**最上方**的菜单栏右侧（Wi-Fi、电池、日期那一排）。多了一个 SkydiveVoice 的小图标。
+它看起来像一个喇叭／双箭头，点它会弹出一个菜单。
 
-1. 第一次打开会弹出系统提示；点「打开系统设置」。
-2. 也可以手动打开：**系统设置 → 隐私与安全性 → 录屏与系统录音**。
-3. 找到 **SkydiveVoice**，打开它那一行的开关。
-4. **退出 SkydiveVoice 再打开一次**（菜单里点「退出 SkydiveVoice」，或 `kill` 后 `open`）。
+![主屏顶部菜单栏截图；橙色框标出 SkydiveVoice 的菜单位置](images/01_menu_bar.png)
 
-![系统设置「录屏与系统录音」页面；橙色框圈出了 SkydiveVoice 那一行和它的蓝色已开开关](images/02_screen_recording_permission.png)
+第一次打开 App 时，它也会弹一个对话框。点 **「打开系统设置」**；然后：
 
-> 图里的蓝色表示已开启；灰色表示关闭。其他 App 不用改。
-> 如果你的系统里页面名字略有不同，搜索「屏幕录制」即可。
+1. 系统设置左边点 **隐私与安全性**，再点 **录屏与系统录音**。
+2. 在列表里找到 **SkydiveVoice**，把它的开关打开（开关变成蓝色）。
+   - 系统可能让你输入 Mac 密码或按指纹，这是正常的。
+3. 点菜单栏的 SkydiveVoice 图标 → 最下面 **「退出 SkydiveVoice」**。
+4. 再打开它：`Command ⌘` + `空格` → 输入 `SkydiveVoice` → 回车。
+
+![系统设置“录屏与系统录音”页面；橙框标出 SkydiveVoice 一行，开关为蓝色（已开）](images/02_screen_recording_permission.png)
+
+截图说明：蓝色 = 已开。**只改 SkydiveVoice 这一行**，其他 App 不用动。
 
 ---
 
-## 4. 授予「辅助功能」权限
+## 5. 允许「辅助功能」
 
-它让 SkydiveVoice 读取 Skydive 的 `Working` 状态，才能做到“回复刚出现就念”而不用等一秒。
+退出重开 SkydiveVoice 后，它会再弹一个提示。还是点「打开系统设置」。
 
-1. **系统设置 → 隐私与安全性 → 设备控制和数据访问**（老版本叫「辅助功能」）。
-2. 打开 **SkydiveVoice** 的开关。
-3. 再次退出并重开 App。
+1. 左边点 **隐私与安全性** → **设备控制和数据访问**。
+   （旧版 macOS 里这个页面叫 **辅助功能**。）
+2. 找到 **SkydiveVoice**，打开它。
+3. 再点菜单栏图标 → 退出 SkydiveVoice → 重新打开。
 
-![系统设置「设备控制和数据访问」页面；橙色框圈出了 SkydiveVoice 那一行和它已开启的开关](images/03_accessibility_permission.png)
+![系统设置“设备控制和数据访问”页面；橙框标出 SkydiveVoice 一行，开关为蓝色（已开）](images/03_accessibility_permission.png)
 
-> 页面顶部会提示：获得此权限的 App 可以查看屏幕、控制 Mac 上的 App 等。
-> 这是这个功能必需的能力；不授权也能用，但会退回普通模式，约慢 1 秒。
-
-**完成标志：** 打开菜单栏的 SkydiveVoice 菜单，第一行应显示
+**检查一下：** 点菜单栏的 SkydiveVoice 图标，第一行应该显示：
 
 > 正在监听 Skydive…（快速模式）
 
-如果显示「正在监听（普通模式，可开辅助功能提速）」，说明辅助功能还没生效（通常是没重启 App）
-或没打开。如果显示「需要“屏幕录制”权限」，回到第 3 步。
+如果显示「正在监听（普通模式，可开辅助功能提速）」，说明辅助功能还没生效——通常是没退出重开。
+如果显示「需要“屏幕录制”权限」，回到第 4 步。
 
-> 不要一有问题就 `tccutil reset`——只有授权真的反复失效才用：
-
-```sh
-tccutil reset ScreenCapture com.yasenaimaiti.SkydiveVoice
-tccutil reset Accessibility com.yasenaimaiti.SkydiveVoice
-```
-
-注意：每重新安装一次 ad-hoc 签名的 App，系统会认为它“换了一个 App”，这两个权限会再次要求授权。
-**授权一次后别重复安装。**
+> 不要在正常安装时跑 `tccutil reset`。只有授权真的坏了才用：
+> `tccutil reset ScreenCapture com.yasenaimaiti.SkydiveVoice` 和
+> `tccutil reset Accessibility com.yasenaimaiti.SkydiveVoice`，然后从第 4 步再来。
+> **重新安装 App 会让系统把它当“新 App”，两个权限又要重新点。授权一次后别乱重装。**
 
 ---
 
-## 5. 先验收：让本机语音读一句
+## 6. 在 Codex 里试一句
 
-先确认整条链路能跑，再折腾豆包。
-
-1. Skydive 切到文字输入：按 `⌘D`（Typing），或者：
-
-   ```sh
-   defaults write com.openai.sky.dive skydive.launcherInput text
-   ```
-
-2. 在 Skydive 的 Control computer 里输入：
+1. 切到 Codex 窗口。
+2. 如果输入框现在是语音模式，按 **`Command ⌘` + `D`** 切到 **Typing（打字）** 模式。
+   （也可以在终端粘贴：`defaults write com.openai.sky.dive skydive.launcherInput text`。）
+3. 在 **Control computer** 输入框里输入，然后按回车：
 
    > 请只回复：测试完成。
 
-3. 等 Skydive 回答完，菜单栏的菜单里「最近：」应变成「最近：测试完成」，并听见朗读。
+4. Codex 会先显示 Working，然后屏幕上会出现这样一句话：
 
-如果没声音：确认系统音量；在菜单里点「试听当前音色」；确认菜单状态是「快速模式」或「普通模式」。
+![Codex 的回复浮层截图：黑底白字“测试完成。”](images/10_skydive_reply.png)
 
-菜单里可以做的事：
+**SkydiveVoice 会在这句话出现后把它读出来。**
 
-| 菜单项 | 作用 |
-|---|---|
-| 正在监听 Skydive…（快速模式） | 状态行，不用点 |
-| 最近：… | 上一次朗读的文字 |
-| 暂停朗读 / 继续朗读 | 暂停监听（也会停掉当前朗读） |
-| 停止这次朗读 | 只停当前这句 |
-| 音色 → 豆包 · 儒雅逸辰 / 儒雅青年 / 云希 / 云扬 / 云健 / 晓晓 / 婷婷 / Eddy | 选择音色，选择后会试听 |
-| 语速 → 很慢 / 慢 / 默认 / 快 / 很快 | 选择后会试听 |
-| 音色 → 试听当前音色 | 试听一句 |
-| 音色 → 贾维斯口吻 | 开启时加“先生，”并把“你”改成“您”；本机当前默认关闭 |
-| 退出 SkydiveVoice | 退出 |
+再看一下菜单栏图标：第一行应该是「快速模式」，第二行应该是：
 
-验收完把输入方式恢复为语音：
+> 最近：测试完成
+
+![SkydiveVoice 展开菜单的截图：上面是监听状态和“最近：测试完成”，下面是暂停、音色、语速等菜单项](images/08_skydivevoice_menu.png)
+
+- 截图说明：看到「最近：测试完成」，说明它刚刚读对了。
+- 没听到声音？先看系统音量，然后点菜单 →「音色 → 试听当前音色」。
+  如果试听有声、但刚才没读，检查菜单第一行是不是「暂停朗读」。
+- 如果弹窗写 `Working` 结束后却**没有回复**，这是 Codex 偶尔会这样；再发一次「请只回复：测试完成。」就好。
+
+**验收完成。** 退出语音测试时，把输入方式切回语音：
 
 ```sh
 defaults write com.openai.sky.dive skydive.launcherInput voice
@@ -157,93 +181,124 @@ defaults write com.openai.sky.dive skydive.launcherInput voice
 
 ---
 
-## 6. 豆包语音（可选）
+## 7. 选音色和语速
 
-想让声音更好听，可以用火山引擎「豆包语音合成 3.0」。它是**按量计费**，新用户有免费体验额度。
-没有豆包也能用，跳过这一节即可。
+点菜单栏的 SkydiveVoice 图标。中间有 **「音色」** 和 **「语速」**，点右箭头能展开。
 
-### 6.1 开通并拿 API Key
+![SkydiveVoice 的音色子菜单截图：当前勾选“豆包 · 儒雅逸辰”，下面还有青年、云希、云扬等音色以及婷婷/Eddy](images/09_voice_menu.png)
 
-1. 登录 `https://console.volcengine.com/speech/new`，进入**豆包语音** → **语音合成**。
-2. 点页面右上角的 **API 调用**。
+- **「音色」**裡有：豆包 · 儒雅逸辰 / 儒雅青年，云希 / 云扬 / 云健 / 晓晓（在线），婷婷 / Eddy（本机离线）。
+- **「语速」**有：很慢 / 慢 / 默认 / 快 / 很快。点一下就会试听。
+- **没有豆包 key 的时候**：就先用 **「婷婷（本机）」** 或 **「Eddy（本机）」**，不需要联网。
+  第一次装好的默认音色是「云希」，它在网上合成；不想联网就选婷婷。
+- 菜单最下面有「试听当前音色」。
+- 「贾维斯口吻」：打开后会在每句前面加“先生，”、把“你”改成“您”；默认关闭。
 
-![豆包语音「语音合成」页面的截图；橙色框圈出右上角的「API 调用」按钮，旁边能看到免费额度和 Doubao-TTS 3.0](images/04_doubao_tts_page.png)
+截图里勾的是“豆包 · 儒雅逸辰”，那是**这台示例机器已经配好了豆包 key 之后**的状态。
+你的菜单里勾选的是哪一个都可以；按名字选自己的音色。想用豆包，继续下一步。
 
-3. 在弹出的「快捷 API 接入」里，**STEP1 获取 API Key**：点「创建 API Key」，给它起个名字（例如 SkydiveVoice），
-   复制生成的一串 key。
-4. 在同一窗口的 **STEP2 选择模型并开通**：模型选「语音合成 3.0」→ 点「开通」。
-   开通的是后付费：1.5 元 / 万字符，默认 10 并发；**先用免费额度**，用完后才按量计费。
+---
 
-![豆包语音的「快捷 API 接入」窗口；STEP1 已展开，表格里 API Key 一列被星号遮住，只剩名称和创建时间](images/05_doubao_api_step1.png)
+## 8. （可选）配豆包音色
 
-> 截图里的 API Key 只显示星号。**不要**把真实 key 发到聊天、截图或提交到 Git。
-> API Key 的名字「SkydiveVoice」只是你给它的备注，不是密钥本身。
+> 只想要「婷婷」或「Eddy」的人，**可以跳过这一整节**，直接看最后的「卸载」。
+> 注意：这里的豆包语音是在**火山引擎网站**上开通的，不是在手机「豆包 App」里。
 
-### 6.2 把 key 存到本机
+### 8.1 在浏览器里拿 API Key
 
-在终端里（复制好 key 之后）：
+1. 用 Chrome 打开：**https://console.volcengine.com/speech/new**
+   按提示用手机号登录/注册，并按页面要求做实名认证。
+2. 在豆包语音控制台左边点 **语音合成**。看到「Doubao-TTS 3.0」和「20,000 字数」的页面。
+3. 看页面**右上角**，点 **「API 调用」**。
+
+![豆包语音合成页面；橙框标出右上角的 API 调用按钮；旁边能看到 1.90 万字的免费额度](images/04_doubao_tts_page.png)
+
+4. 弹出的「快捷 API 接入」窗口里：**STEP1 获取 API Key** → 点「创建 API Key」→ 点「点击创建」。
+   页面上会列出一串以 `****` 遮住的 key。点眼睛图标可以看到、点复制按钮可以复制。
+   **这串 key 相当于密码，别发给别人，也别贴到 GitHub。**
+5. 展看 **STEP2 选择模型并开通**：选「语音合成 3.0」→ 点「开通」。
+   弹窗里会有一份协议，勾选同意后确认开通。
+
+![豆包语音的“快捷 API 接入”窗口；STEP1 展开，表格里 API Key 一列只显示星号，名称 SkydiveVoice](images/05_doubao_api_step1.png)
+
+- 截图说明：API Key 列只显示星号，这是正常的。
+- 第一次用有新用户免费额度：**20,000 字符，半年有效**；用完按 1.5 元 / 万字符算。
+  开通以后默认是“按字数后付费”，不用先充很多钱。
+- 如果提示**没有权限 / 需要企业**：按页面提示做；不想折腾就跳过豆包，用本机音色。
+
+### 8.2 把 key 存到本机
+
+点击“复制”后，回到终端，粘贴下面三行并回车：
 
 ```sh
 umask 077
 mkdir -p "$HOME/Library/Application Support/SkydiveVoice"
-chmod 700 "$HOME/Library/Application Support/SkydiveVoice"
 pbpaste > "$HOME/Library/Application Support/SkydiveVoice/doubao_api_key.txt"
-chmod 600 "$HOME/Library/Application Support/SkydiveVoice/doubao_api_key.txt"
 ```
 
-然后在菜单栏喇叭 →「音色」里选 **豆包 · 儒雅逸辰**（或 **儒雅青年**）。
+> `pbpaste` 的意思是把**剪贴板里刚复制的 key** 写进一个本机文件。
+> 文件只有你这个用户能读；不要把它上传，也不要 commit 到 GitHub。
+> 这个文件要放在 `~/Library/Application Support/SkydiveVoice/` 里，文件名必须叫 `doubao_api_key.txt`。
 
-- 免费体验额度：20,000 字符 / 6 个月；本机测试几次后还剩约 1.9 万字。
-- 用完后按 1.5 元/万字符，无月费；即使不常使用也大概每月几块钱。
-- 如果在「API 接入」里选语言代码，**不要传 `zh-CN`**（该区域会报 `Unsupported language_code`）；代码留空即可。
-- 没有 key 或网络错误：豆包音色会自动退回/使用本机 `say` 音色（不会没声音）。
+然后点菜单栏图标 →「音色」→ 选 **豆包 · 儒雅逸辰**（或 **儒雅青年**）。
+
+- 免费额度用完后按量付费，无月费；如果只是偶尔用，一个月通常只要几块钱。
+- 如果豆包的 key 没写对、没网或者额度用完，它会自动用本机声音兜底，不会完全没有声音。
+- 接进 SkydiveVoice 时语言是自动识别的，**不要**在 API 里传 `language_code: zh-CN`（会报 Unsupported）。
 
 ---
 
-## 7. 排错
+## 9. 出问题怎么查
 
-先运行只读检查脚本：
+先在终端里跑这个只读检查（在 Skill 文件夹里）：
 
 ```sh
 bash scripts/doctor.sh
 ```
 
-它会列出 App 版本、进程状态、UserDefaults、key 文件权限、Python/ffplay 路径，不会打印 key 内容。
+它会列出 App 版本、是否在运行、当前音色设置、key 文件权限、Python/ffplay 是否可用；**不会打印 key 的内容**。
 
-| 现象 | 最可能的原因 / 处理 |
+| 现象 | 怎么办 |
 |---|---|
-| 菜单第一行是「普通模式」 | 辅助功能没开或没重启 App；见第 4 步 |
-| 菜单第一行是「需要“屏幕录制”权限」 | 打开屏幕录制开关后退出重开 App |
-| 完全没声音 | 检查系统音量；点「音色 → 试听当前音色」；再看是否打开了「暂停朗读」 |
-| 有「最近：…」但没声音 | 试听一下；若也没声，确认选择的是本机音色或 key 路径正确 |
-| Skydive 显示 Working 结束，但没回复窗口 | Skydive 偶发；重发一次，这不是 SkydiveVoice 的问题 |
-| 读出来的字带 `●` 或半句 | 旧版本问题；当前版本会剥掉句末 `●` 并至少等 0.15 秒稳定。不要安装旧包 |
-| 声音慢 | 本机音色最快；豆包约 0.5 秒首段；Edge 云语音约多 1–1.5 秒。也可以看 Skydive 自己显示文字的速度 |
-| 豆包不出声 | key 文件是否存在且 600；额度是否用完；看菜单是否切到豆包音色 |
+| 菜单第一行是「普通模式」 | 辅助功能没开或没退出重开 → 回到第 5 步 |
+| 菜单第一行是「需要“屏幕录制”权限」 | 开关打开后要退出重开 App → 第 4 步 |
+| 完全没声音 | 看音量；点「音色 → 试听当前音色」；看是否点了「暂停朗读」 |
+| 有「最近：测试完成」但没声 | 试听一下；确认是不是选到了豆包（缺 key 时会退回本机声音） |
+| 发完消息，Working 结束后没有回复 | Codex 偶尔会这样；再发一次，不是 SkydiveVoice 的问题 |
+| 听到的是半句 / 最后多了一个 `●` | 旧版本问题；当前版已经修好。去掉旧版重装当前版 |
+| 读了旧消息 / 读了两遍 | 检查是不是刚重装/重开过程；菜单「暂停朗读」可以停 |
+| 豆包音色没声、退回本机声 | key 文件是否存在；是否在 API 窗口开通了 3.0 模型；免费额度是否用完 |
+| 终端提示 command not found | 确认命令没有漏字，注意格子里的换行；从本文代码块重新复制 |
+| 终端说 no such file | 第 2 步解压后的文件夹位置不对；用「把文件夹拖进终端」的方法 |
 
-**调试日志**（用完要关）：
+**调试日志**（想进一步看时用，完了要关掉）：
 
 ```sh
 touch /tmp/skydivevoice-debug-on
-# 菜单里退出并重开 SkydiveVoice
+# 在菜单栏退出并重开 SkydiveVoice
 tail -f /tmp/skydivevoice-app.log
-# 验收完关掉：
+# 看完之后：
 rm -f /tmp/skydivevoice-debug-on
 ```
 
-看到 `Working -> done` → `win ...: 文字` → `SPEAK: 文字` → `voice=... (stream)` 就表示链路正常。
+看到 `Working -> done` → `win ...: 文字` → `SPEAK: 文字` → `voice=... (stream)` 就说明正常。
 
 ---
 
-## 8. 隐私与卸载
+## 10. 不用了怎么卸载
 
-- 屏幕录制权限能看到整个屏幕；SkydiveVoice 只抓 Skydive 的回复浮层，并把识别文字发给**你选择的** TTS：
-  本机 `say` 不出本机；豆包发火山引擎；Edge 发微软。
-- API Key 存在 `~/Library/Application Support/SkydiveVoice/doubao_api_key.txt`（600），不在仓库里。
-- 卸载：
+在能看见 `scripts` 的那个 Skill 文件夹里打开终端，粘贴：
 
 ```sh
 bash scripts/uninstall.sh
 ```
 
-然后到「系统设置 → 隐私与安全性」把 SkydiveVoice 在「录屏与系统录音」和「设备控制和数据访问」里的条目移除。
+它会删除 `~/Applications/SkydiveVoice.app`、本机豆包 key 和设置。
+然后打开 **系统设置 → 隐私与安全性**，把「录屏与系统录音」和「设备控制和数据访问」里的
+SkydiveVoice 条目移除即可。
+
+不想用命令：把 `~/Applications/SkydiveVoice.app` 拖到废纸篓，再手动删掉
+`~/Library/Application Support/SkydiveVoice` 文件夹。
+
+> 屏幕录制权限能看整个屏幕。SkydiveVoice 只抓 Codex 的回复浮层；识别出的文字会发给你选的 TTS：
+> 「婷婷 / Eddy」不出本机；豆包发火山引擎；Edge 云音色发微软。请自己判断是否接受。
