@@ -56,7 +56,7 @@ jarvisTone = 0;
 
 `defaults read com.openai.sky.dive skydive.launcherInput` 当前值：`voice`（测试后已恢复）。
 
-## 4. 从零安装步骤（可复现）
+## 4. 全新安装步骤（可复现）
 
 ### 4.1 构建
 
